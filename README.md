@@ -14,6 +14,7 @@ The study asks whether transcripts outside cell segmentation masks (unassigned R
 | `04_injury_neighbourhood` | 0–50 µm neighbourhoods of reference and injured proximal tubule cells, paired within 30 patients: GPX3 distance curves, all panel genes, paired tests across the 960 shared genes, total abundance, observed/expected ratio | 6 |
 | `05_enrichment` | GO and KEGG over-representation (203/960 and 92/203 genes; cross-study candidate lists against 441 and 82 genes) | 7 |
 | `06_urinary_ev` | Urinary extracellular vesicle cohorts, signed Stouffer combination, tissue–urine comparison, Calgary tissue permutation tests | 8 |
+| `07_figures_2_3` | Rebuild scripts for Figures 2 and 3 (named Figures 1 and 2 inside the folder, before the workflow scheme became Figure 1). Input images and the archived vector PDF are not included; see the folder README | 9 |
 
 `03` starts from the output of `02`. `04/GPX3_PT_radial` and `04/GPX3_PT_panel` start from the output of `02` and `03`. The counts they produce are included, so the statistics in `04`, `05` and `06` can be recomputed without the raw data. The exceptions are `06_urinary_ev/GPX3_uEV_cohorts`, which needs the public input files, and online KEGG annotation, which changes over time.
 
@@ -22,7 +23,8 @@ The study asks whether transcripts outside cell segmentation masks (unassigned R
 - Mesmer re-segmentation (Methods 4.1)
 - Regression of enrichment on transcript abundance (Methods 5.3)
 - Several supplementary analyses: optical dark regions, subcellular fractions, APEX-seq comparison, disease groups outside Calgary
-- Scripts for the final figure layouts. The plotting scripts here draw working versions with earlier labels.
+- Scripts for the final layouts of Figures 4 to 6. The plotting scripts in `04` to `06` draw working versions with earlier labels.
+- The original scripts that drew some statistical panels of Figure 2 and the ring charts of Figure 3 from the data tables were not recovered. `07_figures_2_3` reuses their vector layers.
 
 ### Terms
 

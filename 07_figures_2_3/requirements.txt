@@ -1,0 +1,5 @@
+PyMuPDF==1.26.5
+numpy==2.3.5
+pandas==2.2.3
+blurhash==1.1.4
+Pillow==13.0.0
