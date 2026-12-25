@@ -1,0 +1,5 @@
+"category","input_genes","background","mapped_genes","mapped_background","tested","passed_default","min_BH","top_by_p"
+"BP",94,960,93,951,2027,0,0.999429799333878,"translation"
+"CC",94,960,93,955,218,5,0.00156522977472576,"extracellular organelle"
+"MF",94,960,93,950,217,0,0.982078190974947,"peptide binding"
+"KEGG",94,960,81,787,173,0,0.392340070767609,"Phagocytosis"

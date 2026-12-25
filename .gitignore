@@ -1,10 +1,13 @@
-__pycache__/
 *.pyc
+__pycache__/
 *.so
 .DS_Store
-data/
+/data/
 raw/
 *.npz
 *.npy
 *.h5ad
 .Rhistory
+**/figures/*.png
+**/figures/*.pdf
+**/figures/*.svg

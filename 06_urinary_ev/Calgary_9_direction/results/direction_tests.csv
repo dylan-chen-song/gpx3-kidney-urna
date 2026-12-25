@@ -1,0 +1,5 @@
+﻿design,measure,DKD,control,n_higher,n_lower,extreme,permutations,P,BH_within_design
+within_slide,extra_CPM,9,3,8,1,8,64,0.125,0.25
+within_slide,extra_pct,9,3,6,3,49,64,0.765625,0.765625
+all_unstratified,extra_CPM,14,3,8,1,156,680,0.22941176470588234,0.4588235294117647
+all_unstratified,extra_pct,14,3,8,1,340,680,0.5,0.5

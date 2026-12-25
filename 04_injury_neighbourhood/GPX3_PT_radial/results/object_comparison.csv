@@ -1,0 +1,7 @@
+method,label,mean_of_50_ratios
+script,PT,1.5837684561555698
+script,PT Injured,1.3595394790609132
+script,PT Inflammatory,0.9164245196870765
+all_50k,PT,1.524623798256906
+all_50k,PT Injured,1.6974331364033761
+all_50k,PT Inflammatory,1.1964444379595558

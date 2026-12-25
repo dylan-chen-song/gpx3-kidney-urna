@@ -1,0 +1,5 @@
+DKD - non-DKD = -2.541789 pp
+Two-sided zero-shift exact P = 0.625000
+90% equal-tail permutation CI = [-8.490908, 8.067281] pp
+95% equal-tail permutation CI = [-9.796751, 17.018458] pp
+Exploratory. 3 slides, 1 control and 3 DKD per slide. Assumes exchangeability within slide after removing a constant additive shift. No equivalence margin prespecified.
