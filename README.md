@@ -53,7 +53,7 @@ Install the versions in each folder's `requirements.txt` (pandas 2.2.3; pandas 3
 | `04_injury_neighbourhood/GPX3_PT_panel` | `python code/first_plot.py`, `python code/evaluate.py`, `python code/summary.py` |
 | `04_injury_neighbourhood/GPX3_PT_BH960` | `python code/prepare.py`, `Rscript --vanilla code/run.R results`, `python code/verify.py`, `python code/plot.py` |
 | `04_injury_neighbourhood/GPX3_PT_total_check` | `python check.py` |
-| `05_enrichment/GPX3_GO_KEGG_two_steps` | `Rscript --vanilla code/run.R`, `python code/check.py`, `python code/plot.py` |
+| `05_enrichment/GPX3_GO_KEGG_two_steps` | `Rscript --vanilla code/run.R`, `python code/check.py`, `python code/plot.py`, `python code/abundance.py` |
 | `05_enrichment/GPX3_GO_KEGG_441_82` | `Rscript --vanilla prepare.R`, `Rscript --vanilla run.R`, `Rscript --vanilla plots.R` |
 | `06_urinary_ev/GPX3_uEV_joint` | `python joint.py`, `python check.py`, `python plot.py` |
 | `06_urinary_ev/GPX3_tissue_EV_changes` | `python changes.py`, `python plot.py` |
