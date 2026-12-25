@@ -1,0 +1,31 @@
+Thu Dec 17 03:40:52 PST 2026
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+arm64
+Apple M6
+25769803776
+12
+Python 3.12.14
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+numpy==2.3.5
+scipy==1.18.1
+pandas==2.2.3
+pyarrow==20.0.0
+polars==1.39.3
+sainsc==0.4.1
+matplotlib==3.11.2
+Pillow==13.0.0
+igraph==1.0.0
+shapely==2.2.0
+PyYAML==6.0.5
+anndata==0.11.4
+h5py==3.16.0
+scikit-image==0.26.0
+seaborn==0.13.2
+matplotlib-scalebar==0.9.0
+hnswlib v0.8.0 (vendored Apache-2.0 headers)
+C++17 -O3 -ffp-contract=off; seed 12; BLAS 1; maps / knn 6; POLARS_MAX_THREADS=3

@@ -1,0 +1,18 @@
+target: GPX3
+seed: 12
+folds: 10
+cosmx_um_per_px: 0.120280945
+min_qv: 20
+primary: {bin: 3, sigma: 2.5, background: 0.4, quantile: 0.10, weight: grid}
+legacy: {bin: 3, sigma: 2, background: 0.4, quantile: 0.10, weight: tx, reference: Leiden}
+sensitivity: {bin: [3,5], sigma: [2,2.5], background: [0.2,0.4], quantile: [0.05,0.10,0.20]}
+local_scale_um: [64,32,128]
+normalization: median_nonzero_log1p
+leiden: {min_counts: 30, min_genes: 10, PCs: 30, neighbors: 15, resolution: 1, seed: 12}
+references: {Calgary: cell_types_full_leave_slide, Edinburgh: sub_leave_package, Washington: sub_internal_exclude_heldout, Hamburg: Leiden_leave_run}
+bootstrap: {Calgary: [10000,12], Hamburg: [10000,0]}
+panels: {C: 989, E: 960, W: 1000, H: 480}
+qc_external: {CosMx: geometric, Xenium: UNASSIGNED}
+p_background: 0.99
+H_reference_test_folds: [[H1, H4, H5, H6, H8], [H2, H3, H7, H9]]
+neighborhood: {metric: Euclidean, HNSW_M: 12, ef_construction: 72, ef_search: 60, seed: 12}

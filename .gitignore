@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.so
+.DS_Store
+data/
+raw/
+*.npz
+*.npy
+*.h5ad
+.Rhistory
