@@ -1,26 +1,28 @@
-# GPX3 主文图 1 和图 2 生成脚本
+# Rebuild scripts for Figures 2 and 3
 
-图 1 使用两行选区，分别为 Calgary 1A_066 和 4A_067。图 2 的 A–C 来自 2A_036，D 比较 18 个分析单位的 GPX3 总数与阴性探针 P99，E 保留 31 个单位的类别构成。统计图采用 Paul Tol High Contrast 配色。
+The scripts, file names and output names in this folder use the earlier numbering: `Figure_1` is Figure 2 in the manuscript and `Figure_2` is Figure 3. Figure numbers in the text below follow the manuscript.
 
-## 从已有素材重建
+Figure 2 uses two regions, from Calgary fields 1A_066 and 4A_067. In Figure 3, panels A to C come from field 2A_036, panel D compares the total GPX3 count with the P99 of the negative control probes in 18 analysis units, and panel E shows the transcript class composition of 31 units. The charts use the Paul Tol High Contrast colors.
 
-使用 Python 3.12，在解压目录运行以下命令。rebuild.py 是本次增加的入口，调用归档各阶段的生成脚本，只输出图 1 和图 2。未提供数据、模型或图片。
+## Rebuilding from the existing inputs
+
+Use Python 3.12 and run these commands from this folder. `rebuild.py` calls the archived scripts of each stage and writes only these two figures. Data, models and images are not included.
 
     python -m pip install -r requirements.txt
     python rebuild.py /path/to/gpx3 --out ./figures
 
-参数可以是保留原有 work 与 outputs 目录的项目根目录。也可以将以下素材放入同一文件夹，再把该文件夹路径作为参数。
+The argument is either the project root that holds the original `work` and `outputs` folders, or one folder with these files:
 
-- GPX3_Figures_1-2_v2_CN.pdf，取自 Drive 的 GPX3_Figures_1-2_CN_code_Drive.zip 内的 original 目录。
-- 06_2A_036_ROI01_ABC_paper_light.png 及同名 .json，取自提亮版 8 选区导出。
-- 图 1 无内嵌字母的四张图 1A_066_A.png、1A_066_B.png、4A_067_A.png、4A_067_B.png，来自 GPX3_Paul_Tol_Fig4_PT/inputs/roi。在原项目内运行时会直接调用 prepare_rois.py 重新裁出这些图。
-- control_by_probe.csv 和 00_unit.csv.gz，分别来自 GPX3_R345_TroutPy_v2/results 和 GPX3_127_9/results。也可提供图 2D 已整理输入 negative_probe_totals.csv、GPX3_counts.csv。
+- `GPX3_Figures_1-2_v2_CN.pdf`, the archived vector PDF.
+- `06_2A_036_ROI01_ABC_paper_light.png` and the `.json` file of the same name, from the brightened export of eight regions.
+- `1A_066_A.png`, `1A_066_B.png`, `4A_067_A.png` and `4A_067_B.png`, the four Figure 2 images without embedded letters. When run inside the original project, `prepare_rois.py` crops them again.
+- `control_by_probe.csv` and `00_unit.csv.gz`. The prepared inputs of Figure 3D, `negative_probe_totals.csv` and `GPX3_counts.csv`, can be used instead.
 
-程序输出两张图各自的 PDF、PNG 以及 Figure_2D_data.csv，逐一核对阴性探针阈值，并报告 PNG 的 SHA-256 是否匹配主稿。已在原项目根目录、固定版本环境下验证两张 PNG 逐字节相同。PDF 的创建标识可随运行变化。
+The program writes a PDF and a PNG of each figure and `Figure_2D_data.csv` (the data of Figure 3D). It checks the negative-probe thresholds and reports whether the SHA-256 of each PNG matches the archived figure. Both PNG files were reproduced byte for byte in the original project with the pinned versions. PDF identifiers can change between runs.
 
-## 脚本与绘图工具
+## Scripts and tools
 
-- english/extract.py 和 build_en.py 用 PyMuPDF 拆出原中文 PDF 矢量图层、重排英文标注和嵌入单视野三联图。早期图 1 统计图及图 2 环形图沿用归档图层，最初从原始表格生成这些图层的脚本未找到。
-- layout/build.py 由入口调用 recolor 和 verify 函数。roi_grid.py 用 PyMuPDF 和 Pillow 完成双行布局与图像核对。palette.py 统一统计图颜色。原脚本直接运行时会调用其他主图，请使用顶层入口重建图 1–2。
-- fig2_AE/assemble.py 删除旧面板，重新编号。fig2_P99/build.py 用 pandas、NumPy 复核 P99 后，通过 PyMuPDF 绘制对数轴、阈值线、点和文字。blurhash 仅用于预览元数据。历史中间图注不用于当前主稿。
-- roi 目录提供上游工作台导出源码备查。两份 batch.cjs 分别用于图 1 无字母选区和图 2 提亮选区。SciPy 高斯平滑，scikit-image 提取等高线，浏览器 Canvas 2D 绘制，Playwright 批量导出，Swift CoreGraphics 与 ImageIO 合成。上游程序依赖原工作台数据缓存、选区标注和 macOS 环境。已有上述素材时无需运行。roi/build.py 为工作台 src/build.py 的副本，沿用原项目相对路径。
+- `english/extract.py` and `english/build_en.py` use PyMuPDF to separate the vector layers of the original PDF, reset the labels in English and insert the single-field panels. The statistical panels of Figure 2 and the ring charts of Figure 3 reuse archived layers. The scripts that first drew those layers from the data tables were not found.
+- `layout/build.py` provides the `recolor` and `verify` functions. `roi_grid.py` arranges the two rows and checks the images with PyMuPDF and Pillow. `palette.py` sets the chart colors. Run directly, the original scripts call other main figures, so use `rebuild.py`.
+- `fig2_AE/assemble.py` removes old panels and reletters the rest. `fig2_P99/build.py` recomputes P99 with pandas and NumPy, then draws the log axis, threshold lines, points and text with PyMuPDF. `blurhash` is used only for preview metadata. Intermediate legends in the scripts are not those of the manuscript.
+- `roi` holds the export source of the upstream image workbench for reference. The two `batch.cjs` files export the Figure 2 regions without letters and the brightened Figure 3 region. The workbench uses SciPy for Gaussian smoothing, scikit-image for contours, the browser Canvas 2D for drawing, Playwright for batch export, and Swift CoreGraphics and ImageIO for composition. It depends on the original data cache, region annotations and macOS, and is not needed when the files above are available. `roi/build.py` is a copy of the workbench `src/build.py` and keeps the original relative paths.

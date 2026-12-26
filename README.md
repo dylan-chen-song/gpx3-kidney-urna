@@ -11,9 +11,9 @@ The study asks whether transcripts outside cell segmentation masks (unassigned R
 | `01_panel_screening` | Mask and polygon handling, registration offsets, per-gene unassigned fraction against the same-grid (64 µm) expectation, panel ranking for CosMx and Xenium | 2, 3 |
 | `02_urna_classification` | Transcript parsing, gene hold-out folds, reference expression profiles, local cosine similarity, cell-like versus other uRNA | 4.2, 4.3 |
 | `03_unexplained_urna` | Negative-probe P99 threshold, Rayleigh distance fit to the nearest expressing cell, unexplained-uRNA enrichment and ranking for every panel gene | 5.1, 5.2 |
-| `04_injury_neighbourhood` | 0–50 µm neighbourhoods of reference and injured proximal tubule cells, paired within 30 patients: GPX3 distance curves, all panel genes, paired tests across the 960 shared genes, total abundance, unexplained uRNA count per centre, observed/expected ratio | 6 |
+| `04_injury_neighbourhood` | 0–50 µm neighborhoods of reference and injured proximal tubule cells, paired within 30 patients: GPX3 distance curves, all panel genes, paired tests across the 960 shared genes, total transcript count and unexplained uRNA count per center, observed/expected ratio | 6 |
 | `05_enrichment` | GO and KEGG over-representation (203/960 and 92/203 genes; cross-study candidate lists against 441 and 82 genes) | 7 |
-| `06_urinary_ev` | Urinary extracellular vesicle cohorts, signed Stouffer combination, tissue–urine comparison, Calgary tissue permutation tests | 8 |
+| `06_urinary_ev` | Urinary extracellular vesicle cohorts, equally weighted signed Stouffer meta-analysis, tissue–urine comparison, Calgary tissue permutation tests | 8 |
 | `07_figures_2_3` | Rebuild scripts for Figures 2 and 3 (named Figures 1 and 2 inside the folder, before the workflow scheme became Figure 1). Input images and the archived vector PDF are not included; see the folder README | 9 |
 | `08_mesmer_resegmentation` | Mesmer re-segmentation of Calgary fields and mask comparison | 4.1 |
 | `09_abundance_regression` | Regression of enrichment on transcript abundance and gene attributes | 5.3 |
@@ -27,6 +27,16 @@ The study asks whether transcripts outside cell segmentation masks (unassigned R
 
 Folders `08` to `14` contain source code only. Each has a README that lists the inputs it needs. They were added without being rerun.
 
+### Where the main results are
+
+| Result in the manuscript | File |
+|---|---|
+| 92 genes whose unexplained uRNA enrichment decreased in both cohorts (Figure 5A) | `04_injury_neighbourhood/GPX3_PT_BH960/results/joint_960.csv`, rows where `both_down` and `all_pass` are true. `both_down.csv` lists 94 genes, before the requirement to pass the filters on all eight slides |
+| 86 of these 92 genes with a higher median total count in injured neighborhoods in both cohorts | `04_injury_neighbourhood/GPX3_PT_total_check/down92_total_deltas.csv`, rows where both median changes are positive. Written by `check.py` in the same folder |
+| Change in total and unexplained uRNA counts per center (Figure 5F, Supplementary Results S7.3) | `04_injury_neighbourhood/GPX3_PT_total_check/summary.csv`. The paired tests of the unexplained uRNA counts are in `GPX3_uRNA_count_test/results.csv` |
+| GO and KEGG terms of the 203 genes that passed the filters on all eight slides | `05_enrichment/GPX3_GO_KEGG_two_steps/results` (`step1_*`) |
+| Meta-analysis of the three urine cohorts (Figure 6B) | `06_urinary_ev/GPX3_uEV_joint/results/EV_common.csv`, columns `joint_Z`, `joint_P` and `joint_BH` |
+
 ### Not included
 
 - Distance to cell masks in eight fields of Calgary slide 1A (Supplementary Results S1.3)
@@ -38,7 +48,7 @@ Folders `08` to `14` contain source code only. Each has a README that lists the 
 
 ### Terms
 
-Some scripts and tables use earlier names. `extra` or `Other` that passed the filters is *unexplained uRNA* in the manuscript, `inside` is *assigned RNA*, `excess_pp` is *unexplained uRNA enrichment*, and `pkg` or package is a *slide*.
+Some scripts and tables use earlier names. `extra` or `Other` that passed the filters is *unexplained uRNA* in the manuscript, `inside` is *assigned RNA*, `excess_pp` is *unexplained uRNA enrichment*, and `pkg` or package is a *slide*. In `06_urinary_ev`, `joint` refers to the *meta-analysis* of the three urine cohorts. In `04_injury_neighbourhood`, `joint` refers to the table that combines the two cohorts, and `both_down` marks genes that *decreased in both cohorts*.
 
 ## Data
 
@@ -79,5 +89,5 @@ Python 3.12, a C++17 compiler, and R 4.4.3 with edgeR 4.4.0, limma 3.62.1 and cl
 
 ## Third-party code
 
-- `*/src/hnswlib`: [hnswlib](https://github.com/nmslib/hnswlib), licence included in the folder
-- `03_unexplained_urna/inputs/troutpy`: reference copies from TroutPy (Marco Salas et al.), licence included in the folder. They are not imported by the scripts.
+- `*/src/hnswlib`: [hnswlib](https://github.com/nmslib/hnswlib), license included in the folder
+- `03_unexplained_urna/inputs/troutpy`: reference copies from TroutPy (Marco Salas et al.), license included in the folder. They are not imported by the scripts.
