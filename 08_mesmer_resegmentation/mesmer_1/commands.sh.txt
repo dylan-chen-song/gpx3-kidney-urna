@@ -1,0 +1,11 @@
+python raw.py "$ROOT" "$WORK/gdata"
+python tx.py "$ROOT" "$WORK/gdata"
+python find.py "$WORK/gdata"
+python extract.py "$ROOT" "$WORK/gdata"
+python infer.py /path/to/mesmer.onnx
+clang++ -O3 -std=c++17 -dynamiclib flood.cpp -o flood.dylib
+python masks.py
+cp local4.npz local11.npz "$WORK/"
+python quantify.py "$WORK" "$ROOT"
+python gallery.py "$ROOT" --mesmer
+python build.py "$ROOT" "$WORK" --mesmer

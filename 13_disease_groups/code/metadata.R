@@ -1,0 +1,7 @@
+p=Sys.getenv("GPXROOT","data/Project")
+d=file.path(p,"hivis_work")
+m=readRDS(file.path(d,"Emeta.rds"))
+e=unique(m[,c("Slide_ID","Specimen_ID","FOV","eGFR","Fibrosis_percentage")]);print(unique(e[,-3]));write.csv(e,"inputs/Edinburgh.csv",row.names=FALSE)
+w=readRDS(file.path(d,"Wmeta.rds"))
+print(table(w$orig.ident));print(table(w$Run_Tissue_name))
+x=unique(w[c('fov','orig.ident','Run_Tissue_name')]);write.csv(x,'inputs/W_ids.csv',row.names=FALSE)

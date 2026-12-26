@@ -1,0 +1,8 @@
+python extract.py "$ROOT" "$GDATA"
+python infer.py /path/to/mesmer.onnx
+clang++ -O3 -std=c++17 -dynamiclib flood.cpp -o flood.dylib
+python masks.py
+python zones.py "$ROOT" "$GDATA"
+python metrics.py "$ROOT" "$GDATA"
+python gallery.py "$ROOT" --mesmer
+python build.py "$ROOT" "$PWD" --mesmer

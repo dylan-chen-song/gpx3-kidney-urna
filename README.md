@@ -1,6 +1,6 @@
 # Unassigned transcripts in human kidney imaging-based spatial transcriptomics
 
-Analysis code for the manuscript *Unassigned transcripts in imaging-based spatial transcriptomics carry reproducible, injury-responsive tissue information in the human kidney* (working title).
+Analysis code for the manuscript *Unassigned transcripts in imaging-based spatial transcriptomics carry reproducible, injury-responsive tissue information in the human kidney*.
 
 The study asks whether transcripts outside cell segmentation masks (unassigned RNA, uRNA) carry tissue information. All datasets are public.
 
@@ -11,20 +11,30 @@ The study asks whether transcripts outside cell segmentation masks (unassigned R
 | `01_panel_screening` | Mask and polygon handling, registration offsets, per-gene unassigned fraction against the same-grid (64 µm) expectation, panel ranking for CosMx and Xenium | 2, 3 |
 | `02_urna_classification` | Transcript parsing, gene hold-out folds, reference expression profiles, local cosine similarity, cell-like versus other uRNA | 4.2, 4.3 |
 | `03_unexplained_urna` | Negative-probe P99 threshold, Rayleigh distance fit to the nearest expressing cell, unexplained-uRNA enrichment and ranking for every panel gene | 5.1, 5.2 |
-| `04_injury_neighbourhood` | 0–50 µm neighbourhoods of reference and injured proximal tubule cells, paired within 30 patients: GPX3 distance curves, all panel genes, paired tests across the 960 shared genes, total abundance, observed/expected ratio | 6 |
+| `04_injury_neighbourhood` | 0–50 µm neighbourhoods of reference and injured proximal tubule cells, paired within 30 patients: GPX3 distance curves, all panel genes, paired tests across the 960 shared genes, total abundance, unexplained uRNA count per centre, observed/expected ratio | 6 |
 | `05_enrichment` | GO and KEGG over-representation (203/960 and 92/203 genes; cross-study candidate lists against 441 and 82 genes) | 7 |
 | `06_urinary_ev` | Urinary extracellular vesicle cohorts, signed Stouffer combination, tissue–urine comparison, Calgary tissue permutation tests | 8 |
 | `07_figures_2_3` | Rebuild scripts for Figures 2 and 3 (named Figures 1 and 2 inside the folder, before the workflow scheme became Figure 1). Input images and the archived vector PDF are not included; see the folder README | 9 |
+| `08_mesmer_resegmentation` | Mesmer re-segmentation of Calgary fields and mask comparison | 4.1 |
+| `09_abundance_regression` | Regression of enrichment on transcript abundance and gene attributes | 5.3 |
+| `10_optical_dark_regions` | Optically dark areas and direction analysis | Supplement S2 |
+| `11_subcellular_position` | Position of assigned transcripts within cells, cytoplasmic and nuclear fractions | Supplement S2 |
+| `12_apex_seq` | Comparison with APEX-seq data | Supplement S4 |
+| `13_disease_groups` | Diagnostic groups in the four studies | Supplement S5 |
+| `14_figures_4_6` | Layout scripts for Figures 4 to 6, with earlier labels | 9 |
 
 `03` starts from the output of `02`. `04/GPX3_PT_radial` and `04/GPX3_PT_panel` start from the output of `02` and `03`. The counts they produce are included, so the statistics in `04`, `05` and `06` can be recomputed without the raw data. The exceptions are `06_urinary_ev/GPX3_uEV_cohorts`, which needs the public input files, and online KEGG annotation, which changes over time.
 
+Folders `08` to `14` contain source code only. Each has a README that lists the inputs it needs. They were added without being rerun.
+
 ### Not included
 
-- Mesmer re-segmentation (Methods 4.1)
-- Regression of enrichment on transcript abundance (Methods 5.3)
-- Several supplementary analyses: optical dark regions, subcellular fractions, APEX-seq comparison, disease groups outside Calgary
-- Scripts for the final layouts of Figures 4 to 6. The plotting scripts in `04` to `06` draw working versions with earlier labels.
-- The original scripts that drew some statistical panels of Figure 2 and the ring charts of Figure 3 from the data tables were not recovered. `07_figures_2_3` reuses their vector layers.
+- Distance to cell masks in eight fields of Calgary slide 1A (Supplementary Results S1.3)
+- Local transcript density around unassigned transcripts (S2.1)
+- Transcript counting inside the F010 outlines and the 52 optically dark areas (part of S2.5)
+- Grid squares divided by the proportion of injured cells, including the Hamburg HAVCR1 analysis (S6.1, S6.2)
+- Urinary EV datasets outside the three diabetes cohorts (S8.1)
+- The original scripts that drew some statistical panels of Figure 2 and the ring charts of Figure 3 from the data tables. `07_figures_2_3` reuses their vector layers.
 
 ### Terms
 
@@ -55,6 +65,7 @@ Install the versions in each folder's `requirements.txt` (pandas 2.2.3; pandas 3
 | `04_injury_neighbourhood/GPX3_PT_panel` | `python code/first_plot.py`, `python code/evaluate.py`, `python code/summary.py` |
 | `04_injury_neighbourhood/GPX3_PT_BH960` | `python code/prepare.py`, `Rscript --vanilla code/run.R results`, `python code/verify.py`, `python code/plot.py` |
 | `04_injury_neighbourhood/GPX3_PT_total_check` | `python check.py` |
+| `04_injury_neighbourhood/GPX3_uRNA_count_test` | `python test.py` |
 | `05_enrichment/GPX3_GO_KEGG_two_steps` | `Rscript --vanilla code/run.R`, `python code/check.py`, `python code/plot.py`, `python code/abundance.py` |
 | `05_enrichment/GPX3_GO_KEGG_441_82` | `Rscript --vanilla prepare.R`, `Rscript --vanilla run.R`, `Rscript --vanilla plots.R` |
 | `06_urinary_ev/GPX3_uEV_joint` | `python joint.py`, `python check.py`, `python plot.py` |
